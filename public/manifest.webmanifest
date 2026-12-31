@@ -1,0 +1,2 @@
+{ "name": "Easy Screeny", "short_name": "Screeny", "start_url": "./", "display": "standalone", "background_color": "#E3E9F7", "theme_color": "#2D4BD8",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

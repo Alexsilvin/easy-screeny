@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Easy Screeny</title>
+<meta name="theme-color" content="#2D4BD8">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="blocks">
+<header>
+  <img src="icon.svg" alt="" width="32" height="32">
+  <input id="projectName" aria-label="Project name" maxlength="60">
+  <div class="seg" id="devices" role="group" aria-label="Device size">
+    <button data-device="phone">Phone</button><button data-device="tablet">Tablet</button><button data-device="desktop">Computer</button>
+  </div>
+  <span class="grow"></span>
+  <button id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button>
+  <details id="menu"><summary>File</summary><div>
+    <button data-do="html">Download web app</button>
+    <button data-do="dart">Download Flutter code</button>
+    <hr>
+    <button data-do="save">Save project file</button>
+    <button data-do="open">Open project file</button>
+    <hr>
+    <button data-do="new">New blank project</button>
+    <button data-do="demo">Load the login demo</button>
+  </div></details>
+  <button id="play">Play</button>
+</header>
+
+<aside id="left">
+  <section id="blocks" class="pane">
+    <h2>Blocks</h2>
+    <div id="tray"></div>
+    <p class="hint">Drag a block onto the screen, or tap it.</p>
+  </section>
+  <section id="layers" class="pane">
+    <h2>Screens</h2>
+    <div id="screenList"></div>
+    <button id="addScreen" class="quiet">Add screen</button>
+    <h2>Layers</h2>
+    <p class="hint">The top row is in front. Drag a row to move it.</p>
+    <ul id="layerList"></ul>
+  </section>
+</aside>
+
+<main id="mat">
+  <div id="boardWrap"><div id="board"></div><div id="overlay"></div></div>
+  <div id="linkBar" hidden><span id="linkText" role="status"></span><button id="linkDone" class="quiet">Done</button></div>
+  <div id="zoomBar" role="group" aria-label="Zoom">
+    <button id="zoomOut" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+    <button id="zoomFull" title="Zoom to 100% (1)">100%</button>
+    <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    <button id="zoomFit" title="Fit the screen in view (0)">Fit</button>
+  </div>
+</main>
+
+<section id="code" class="pane" aria-label="Code">
+  <div id="codeGrip" role="separator" aria-orientation="horizontal" aria-label="Code panel height" tabindex="0" title="Drag to resize. Double-click to reset."></div>
+  <div class="codebar">
+    <div class="seg" id="langs" role="group" aria-label="Code language"><button data-lang="js">JavaScript</button><button data-lang="flutter">Flutter</button></div>
+    <span class="grow"></span>
+    <button id="copy" class="quiet">Copy code</button>
+    <button id="codeFull" class="icon" aria-pressed="false" aria-label="Full screen code" title="Full screen code"><svg viewBox="0 0 24 24"><path class="grow-icon" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="shrink-icon" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button>
+    <button id="fold" class="quiet" aria-expanded="true">Hide code</button>
+  </div>
+  <pre id="lines" tabindex="0"></pre>
+</section>
+
+<aside id="side" class="pane">
+  <div class="seg" id="sideTabs" role="group" aria-label="Side panel"><button data-side-tab="design">Design</button><button data-side-tab="logic">Logic</button></div>
+  <div id="inspector"></div>
+  <section id="logic" aria-label="Logic">
+    <div class="logicHead"><h2 id="logicTitle">Logic</h2><button id="addRule" class="quiet">Add rule</button></div>
+    <ul id="rules"></ul>
+  </section>
+</aside>
+
+<nav id="tabs" aria-label="Panels">
+  <button data-tab="blocks">Blocks</button><button data-tab="edit">Edit</button><button data-tab="logic">Logic</button><button data-tab="layers">Layers</button><button data-tab="code">Code</button>
+</nav>
+
+<div id="player" hidden><iframe title="Your app running" sandbox="allow-scripts allow-forms"></iframe></div>
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+
+<script src="runtime.js"></script>
+<script src="model.js"></script>
+<script src="codegen.js"></script>
+<script src="logic.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
